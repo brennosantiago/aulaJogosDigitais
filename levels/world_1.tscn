@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://bn3ybjm7h5us5"]
+
+[ext_resource type="Texture2D" uid="uid://dj354hde2a1of" path="res://assets/Sprite Pack 7/Sprite Pack 7/1 - Diego/Standing (32 x 48).png" id="1_umix3"]
+[ext_resource type="Script" uid="uid://bqwgiuuq3lfbf" path="res://scripts/player.gd" id="1_viyde"]
+[ext_resource type="Texture2D" uid="uid://bkc86ibcvo02e" path="res://assets/Sprite Pack 7/Sprite Pack 7/1 - Diego/Blink (32 x 48).png" id="2_tbfs4"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tbfs4"]
+atlas = ExtResource("1_umix3")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_viyde"]
+atlas = ExtResource("2_tbfs4")
+region = Rect2(0, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3hl4r"]
+atlas = ExtResource("2_tbfs4")
+region = Rect2(32, 0, 32, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_7ab5j"]
+atlas = ExtResource("2_tbfs4")
+region = Rect2(64, 0, 32, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_ud5mc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tbfs4")
+}, {
+"duration": 5.0,
+"texture": SubResource("AtlasTexture_viyde")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3hl4r")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_7ab5j")
+}],
+"loop": 1,
+"name": &"Lionel",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_r3ult"]
+height = 42.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_trybp"]
+size = Vector2(640.5, 59)
+
+[node name="World1" type="Node2D" unique_id=2007274476]
+
+[node name="player" type="CharacterBody2D" parent="." unique_id=1807926077]
+position = Vector2(161, 137)
+script = ExtResource("1_viyde")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="player" unique_id=725418808]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_ud5mc")
+animation = &"Lionel"
+autoplay = "Lionel"
+
+[node name="collision" type="CollisionShape2D" parent="player" unique_id=804956225]
+position = Vector2(-3, 5)
+shape = SubResource("CapsuleShape2D_r3ult")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1589783770]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=472910765]
+position = Vector2(324.75, 269.5)
+shape = SubResource("RectangleShape2D_trybp")
